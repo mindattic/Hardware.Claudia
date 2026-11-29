@@ -1,0 +1,71 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "name": "Claudia",
+  "kind": "hardware",
+  "tagline": "Build your own Claude voice assistant in an afternoon.",
+  "summary": "Claudia is a complete build guide, installer and configuration for a private, Claude-powered voice assistant: a Raspberry Pi Zero 2 WH, a hardware wake-word module, a USB mic and a USB speaker, about $101 in parts. No soldering, no smart-speaker account, no subscription.",
+  "pitchTitle": "Say \"Claudia\". Ask anything. Hear Claude answer.",
+  "pitch": [
+    "Claudia turns a handful of inexpensive parts into a voice assistant you own outright. Say the wake word, ask a question, and Claude answers out loud through a small USB speaker. There is no Alexa or Google account, no always-on cloud microphone and no subscription: you pay only for the API calls you make.",
+    "Privacy is built into the hardware. The wake word runs on the Hiwonder WonderEcho's own chip, which recognizes \"Claudia\" on-device and never streams audio to the Pi, so nothing is recorded until you say the word. Speech recognition and the voice run on the Pi by default with Vosk and Piper, so only the text of your question goes to Claude.",
+    "Assembly takes four jumper wires and two USB plugs. An idempotent installer handles the rest: system setup, audio configuration, the local speech engines, the chatbot runtime, a boot service and a five-part healthcheck that ends with a real Claude API call.",
+    "When you want more, the guide shows where each option changes a step: a far-field 4-mic array, a PiSugar battery for a portable build, cloud speech for speed and voice quality, a 3D-printed case, or local-control smart plugs that Claude can switch by voice."
+  ],
+  "audience": [
+    { "title": "Makers new to the Raspberry Pi", "text": "A shopping list, wiring with no soldering, and an installer that does the system setup for you." },
+    { "title": "Privacy-minded households", "text": "On-device wake word, local speech by default, and no vendor account listening in your kitchen." },
+    { "title": "Claude enthusiasts", "text": "Talk to Claude out loud, on a device you built, with your own API key and model choice." },
+    { "title": "Smart-home tinkerers", "text": "Switch real lights by voice through Kasa, Shelly or Tasmota plugs, with no vendor cloud in the loop." }
+  ],
+  "features": [
+    { "title": "Hardware wake word", "text": "The WonderEcho learns \"Claudia\" by voice and reports each detection over I²C; a small bridge script feeds it to the chatbot without editing upstream code." },
+    { "title": "Local speech by default", "text": "Vosk speech-to-text and Piper text-to-speech run on the Pi; OpenAI and ElevenLabs are opt-in upgrades." },
+    { "title": "Claude as the brain", "text": "Built on the open-source PiSugar whisplay-ai-chatbot runtime, cloned onto the Pi at build time and configured for Claude." },
+    { "title": "An idempotent installer", "text": "`install-claudia.sh` updates the system, enables I²C, finds your mic and speaker, builds the runtime and registers the boot service. Re-runs never overwrite your choices." },
+    { "title": "A five-part healthcheck", "text": "Checks the WonderEcho on I²C, the mic and speaker in ALSA, the wake bridge, the network path to Anthropic and a real Claude API call." },
+    { "title": "Starts on boot", "text": "Runs as a systemd service and ends each conversation after 60 seconds of silence or a stop word." },
+    { "title": "Six build options", "text": "Battery, microphone, speech-to-text, text-to-speech, a printed case and smart-home control, each with a sensible local default." },
+    { "title": "Voice-controlled smart plugs", "text": "A drop-in tool plugin lets Claude switch TP-Link Kasa, Shelly Plug US or Tasmota-flashed Sonoff S31 plugs over your local network." },
+    { "title": "A priced parts list", "text": "Core parts total about $92, with the default mic about $101, plus buy links and the gotchas to know before you order." }
+  ],
+  "stepsTitle": "From parts to a talking assistant",
+  "steps": [
+    { "title": "Order and teach", "text": "Buy the core parts and a mic, then teach the WonderEcho the word \"Claudia\" over USB-C in about a minute." },
+    { "title": "Wire it up", "text": "Four jumpers from the WonderEcho to the Pi, and the mic and speaker into an OTG hub." },
+    { "title": "Flash and install", "text": "Flash Raspberry Pi OS 64-bit, copy the three scripts over and run the installer, adding your Claude API key when it asks." },
+    { "title": "Talk", "text": "When the healthcheck is green, say \"Claudia\" and ask a question." }
+  ],
+  "quickstart": {
+    "title": "Run the installer from your computer",
+    "text": "After flashing the microSD with hostname `claudia`, SSH and Wi-Fi enabled. The installer stops once to ask for your Claude API key.",
+    "lang": "bash",
+    "code": "scp scripts/pi/install-claudia.sh scripts/pi/healthcheck.sh scripts/pi/wonderecho-wake.py <your-username>@claudia.local:~\nssh -t <your-username>@claudia.local 'bash ~/install-claudia.sh'"
+  },
+  "galleryTitle": "The parts",
+  "screenshots": [
+    { "src": "config/images/hiwonder-wonderecho.png", "caption": "The Hiwonder WonderEcho, which hears the wake word on its own chip.", "alt": "Hiwonder WonderEcho wake-word module with its SCL, SDA, GND and 5V header pins" },
+    { "src": "config/images/pi-zero-2-wh.png", "caption": "The Raspberry Pi Zero 2 WH, with pre-soldered headers so no soldering is needed.", "alt": "Raspberry Pi Zero 2 WH board with pre-soldered GPIO header" },
+    { "src": "config/images/sunfounder-mic.png", "caption": "The default conversation microphone, a USB mini mic.", "alt": "SunFounder USB mini microphone dongle" },
+    { "src": "config/images/respeaker-xvf3800.png", "caption": "The far-field upgrade, a 4-mic array.", "alt": "Seeed reSpeaker XVF3800 round 4-mic array board" }
+  ],
+  "stack": ["Raspberry Pi Zero 2 WH", "Raspberry Pi OS 64-bit", "Claude API", "Vosk", "Piper", "Bash"],
+  "ecosystem": {
+    "text": "Claudia is one of MindAttic's hardware builds. If you use MindAttic Vault, Claudia's settings and keys can be kept there and pushed to the Pi with `scripts/claudia_vault.py`.",
+    "related": [
+      { "name": "Hardware.ChiMesh", "text": "Solar-powered LoRa mesh nodes for off-grid messaging" },
+      { "name": "Formicarium", "text": "A self-regulating ant habitat on an ESP32" },
+      { "name": "MindAttic.Vault", "text": "Optional home for Claudia's settings and keys" }
+    ]
+  },
+  "status": {
+    "stage": "Build guide",
+    "headline": "Version 2.0.0 guide written; first device being built",
+    "text": "The guide, installer, healthcheck and wake bridge are written and reviewed, but they have not yet run on a real Pi. The milestone is one device built with the default options, passing all five healthcheck sections and answering out loud from boot. After that, the options are additions to a proven build.",
+    "milestone": "Claudia 1.0: one device built by the guide and answering out loud."
+  },
+  "callToAction": "Build your Claudia",
+  "links": [
+    { "label": "Get a Claude API key", "url": "https://console.anthropic.com" },
+    { "label": "PiSugar whisplay-ai-chatbot (the runtime)", "url": "https://github.com/PiSugar/whisplay-ai-chatbot" }
+  ]
+}
