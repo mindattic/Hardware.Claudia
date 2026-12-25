@@ -3,7 +3,7 @@
   "name": "Claudia",
   "kind": "hardware",
   "tagline": "Build your own Claude voice assistant in an afternoon.",
-  "summary": "Claudia is a complete build guide, installer and configuration for a private, Claude-powered voice assistant: a Raspberry Pi Zero 2 WH, a hardware wake-word module, a USB mic and a USB speaker, about $101 in parts. No soldering, no smart-speaker account, no subscription.",
+  "summary": "Claudia is a complete build guide, installer and configuration for a private, Claude-powered voice assistant: a Raspberry Pi Zero 2 WH, a hardware wake-word module, a USB mic and a USB speaker, about $98 in parts. No soldering, no smart-speaker account, no subscription.",
   "pitchTitle": "Say \"Claudia\". Ask anything. Hear Claude answer.",
   "pitch": [
     "Claudia turns a handful of inexpensive parts into a voice assistant you own outright. Say the wake word, ask a question, and Claude answers out loud through a small USB speaker. There is no Alexa or Google account, no always-on cloud microphone and no subscription: you pay only for the API calls you make.",
@@ -26,7 +26,7 @@
     { "title": "Starts on boot", "text": "Runs as a systemd service and ends each conversation after 60 seconds of silence or a stop word." },
     { "title": "Six build options", "text": "Battery, microphone, speech-to-text, text-to-speech, a printed case and smart-home control, each with a sensible local default." },
     { "title": "Voice-controlled smart plugs", "text": "A drop-in tool plugin lets Claude switch TP-Link Kasa, Shelly Plug US or Tasmota-flashed Sonoff S31 plugs over your local network." },
-    { "title": "A priced parts list", "text": "Core parts total about $92, with the default mic about $101, plus buy links and the gotchas to know before you order." }
+    { "title": "A priced parts list", "text": "Core parts total about $88, with the default mic about $98, plus buy links and the gotchas to know before you order." }
   ],
   "stepsTitle": "From parts to a talking assistant",
   "steps": [

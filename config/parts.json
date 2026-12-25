@@ -34,8 +34,8 @@
     ]}
   ],
 
-  "pricesAsOf": "2026-06-09",
-  "pricesNote": "Approximate USD retail at the date above, except the OTG hub and USB speaker, added and priced 2026-10-24. Verify against current Google Shopping results before ordering.",
+  "pricesAsOf": "2026-12-25",
+  "pricesNote": "Approximate USD retail before shipping and tax, checked on sellers' own pages on the date above (Amazon could not be read). A part with its own 'pricesAsOf' was NOT re-checked then and keeps its price from that older date. Verify against current Google Shopping results before ordering.",
 
   "categories": {
     "core": "Required for every build. The Pi Zero 2 WH has no audio jack, so the USB speaker is what Claudia talks through.",
@@ -76,6 +76,7 @@
       "category": "core",
       "name": "microSD card, 32 GB Class 10 (SanDisk Ultra)",
       "price": 9,
+      "pricesAsOf": "2026-06-09",
       "note": "Ships with a full-size SD-card adapter only — no USB reader. If your laptop has no SD slot (most modern ultrabooks/MacBooks don't), grab a USB microSD reader too (~$8).",
       "specs": [
         { "label": "SKU",      "value": "SDSQUA4-032G-AN6MA (SanDisk Ultra microSDHC 32 GB)" },
@@ -89,7 +90,7 @@
       "searchFor": "https://www.google.com/search?udm=28&q=SanDisk+Ultra+32GB+microSD",
       "tiers": [
         { "tier": "amazon",    "url": "https://www.amazon.com/s?k=sandisk+ultra+32gb+microsd&i=electronics&s=price-asc-rank&rh=p_72%3A2661618011" },
-        { "tier": "official",  "url": "https://shop.sandisk.com/products/memory-cards/microsd-cards/sandisk-ultra-uhs-i-microsd?sku=SDSQUA4-032G-AN6MA" },
+        { "tier": "official",  "url": "https://www.sandisk.com/products/memory-cards/microsd-cards/sandisk-ultra-uhs-i-microsd?sku=SDSQUA4-032G-AN6MA" },
         { "tier": "reputable", "url": "https://www.bhphotovideo.com/c/search?Ntt=sandisk+ultra+microsd+32gb&N=0&InitialSearch=yes" },
         { "tier": "reputable", "url": "https://www.newegg.com/p/pl?d=sandisk+ultra+32gb+microsd" }
       ]
@@ -113,14 +114,15 @@
         { "tier": "amazon",    "url": "https://www.amazon.com/s?k=official+raspberry+pi+power+supply+12.5W+micro+usb&s=price-asc-rank" },
         { "tier": "official",  "url": "https://www.raspberrypi.com/products/micro-usb-power-supply/" },
         { "tier": "reputable", "url": "https://thepihut.com/collections/raspberry-pi-power-supplies" },
-        { "tier": "reputable", "url": "https://www.adafruit.com/product/1995" }
+        { "tier": "reputable", "url": "https://www.adafruit.com/product/1995" },
+        { "tier": "reputable", "url": "https://www.pishop.us/product/raspberry-pi-12-5w-power-supply-us-white/" }
       ]
     },
     {
       "id": "sunfounder-mic",
       "category": "mic",
       "name": "SunFounder USB 2.0 Mini Microphone",
-      "price": 9,
+      "price": 10,
       "when": { "mic": "basic" },
       "note": "Required (or pick the reSpeaker array instead). The conversation mic — the WonderEcho only recognizes the wake word on-chip and never streams audio, so Whisper needs a real ALSA microphone. This thumb-size dongle is plug-and-play USB Audio Class: it shows up in 'arecord -l' the moment it's plugged in, no driver. Plugs into one port of the OTG hub below.",
       "specs": [
@@ -144,7 +146,7 @@
       "id": "respeaker-xvf3800",
       "category": "mic",
       "name": "Seeed reSpeaker XVF3800 USB 4-Mic Array (far-field upgrade)",
-      "price": 51,
+      "price": 55,
       "when": { "mic": "array" },
       "note": "The higher-quality alternative to the SunFounder mini mic: four MEMS mics with on-chip XMOS DSP (echo cancellation, beamforming, neural noise suppression, dereverberation) for 360° pickup up to ~5 m — Alexa-grade far-field capture. Standard USB Audio Class 2.0, so it's driverless ALSA just like the basic mic. It also has a speaker output (3.5 mm jack + JST connector), so a powered or small passive speaker on the array can replace the USB speaker and hub; the guide's default is still the USB speaker.",
       "specs": [
@@ -169,7 +171,7 @@
       "id": "otg-hub",
       "category": "core",
       "name": "micro-USB OTG hub, 3-4 port, USB-only (no Ethernet)",
-      "price": 10,
+      "price": 6,
       "note": "Required — the Pi Zero 2 WH has a single USB data port and no audio jack, and the build needs two USB devices on it: the conversation mic and the USB speaker. Plug the hub into the MIDDLE port labeled 'USB' (the data/OTG port), never the corner 'PWR IN' port, which carries power only. Any bus-powered USB 2.0 hub with a micro-B OTG plug works. Skip hub+Ethernet combos: their network chip draws ~280 mA even when unused (The Pi Hut's figure).",
       "specs": [
         { "label": "Plug",       "value": "micro-USB-B male, OTG (ID pin wired for host mode)" },
@@ -182,6 +184,7 @@
       "searchFor": "https://www.google.com/search?udm=28&q=micro+USB+OTG+hub+4+port+raspberry+pi+zero",
       "tiers": [
         { "tier": "amazon",    "url": "https://www.amazon.com/s?k=micro+usb+otg+hub+4+port&i=electronics&s=price-asc-rank" },
+        { "tier": "reputable", "url": "https://www.adafruit.com/product/2991" },
         { "tier": "reputable", "url": "https://www.newegg.com/p/pl?d=micro+usb+otg+hub" },
         { "tier": "reputable", "url": "https://www.bhphotovideo.com/c/search?Ntt=micro+usb+otg+hub&N=0&InitialSearch=yes" }
       ]
@@ -235,6 +238,7 @@
       "category": "smarthome",
       "name": "TP-Link Kasa HS103 / KP125M smart plug (local control via python-kasa)",
       "price": 10,
+      "pricesAsOf": "2026-06-09",
       "when": { "smarthome": "kasa" },
       "note": "Works locally over the LAN with the python-kasa library — no cloud round-trip at switch time. Tell Claudia 'turn on the living room' and a one-line shell call flips it. Caveat: the KP125M and HS103s on newer firmware use TP-Link's authenticated local protocol (KLAP), which needs your TP-Link account email and password once for the local handshake, so they are not account-free. Older-firmware HS103s are.",
       "specs": [
@@ -257,6 +261,7 @@
       "category": "smarthome",
       "name": "Shelly Plug US (local HTTP / MQTT, no cloud required)",
       "price": 20,
+      "pricesAsOf": "2026-06-09",
       "when": { "smarthome": "shelly" },
       "note": "Local HTTP RPC at http://<ip>/rpc/Switch.Set?id=0&on=true — Claudia can flip it with a single curl. No vendor account needed. Current model is Shelly Plug US Gen4; the guide uses the Gen2+ RPC call, and Gen1 plugs use /relay/0?turn=on instead.",
       "specs": [
@@ -278,6 +283,7 @@
       "category": "core",
       "name": "Hiwonder WonderEcho voice module (I2C wake-word frontend)",
       "price": 24,
+      "pricesAsOf": "2026-06-09",
       "note": "The hardware wake-word trigger — NOT the conversation microphone. Its CI1302 chip recognizes the wake word on-device and reports a result byte over I²C; it never streams raw audio, so the build also needs the USB mic above. 'Claudia' is taught to it once by voice (factory firmware: say 'Hello Hiwonder', then 'study wake', then the new word). Power it from the Pi's 5 V pin; the vendor says to use 5 V to avoid damage. Does not include any wiring — connect it to the Pi's GPIO header with 4 female-to-female jumper wires (see the ELEGOO Dupont kit below).",
       "specs": [
         { "label": "SKU",        "value": "Hiwonder 21090150 · Amazon ASIN B0F7RR983M" },
